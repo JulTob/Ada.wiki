@@ -1,0 +1,87 @@
+# Access types <sub>Pointers</sub>
+
+Access types are like pointers.   
+
+Access objects are used to call other objects by reference. In the same ways the web page URL, or a house address, allows access to the web page or hause. It is like referring to a book’s chapter by its page number.
+
+Ada access types must explicitly indicate the type of data to which they refer.
+
+```Ada
+x : aliased float;
+px : access float := x'access;
+```
+
+***
+
+```Ada
+
+procedure ReadBuffer(Buffer: Buffer_Type) is  --Size?
+   for b in Buffer’Range is
+...
+      Buffer’First;
+      Buffer’Last;
+...
+```
+
+```Ada
+Type Buffer_Type is array (Integer  range <>) of Character;
+...
+B1: Buffer_Type ( 0 .. 15); 
+B2: Buffer_Type ( 1 .. 16);
+B3: Buffer_Type ( 16 .. 32);
+...
+B1 := B2; --Works because it's the same length
+...
+procedure Process_Buffer (Buffer : in Buffer_Type) is
+begin
+for I in Buffer’Range loop
+ --Buffer(I);
+end loop;
+end Process_Buffer ;
+...
+I := B1’First; --is 0, First Index
+I := B2’Last;  --is 16, Last Index
+
+```
+```Ada
+Type String is array (Positive range <>) of Character;
+--Indefinite length
+```
+```Ada
+type Integer_Access is access Integer;
+```
+```Ada
+Handle: access Buffer_type;
+                    
+...
+Handle := new Buffer_Type; --Allocates a new buffer in the storage pool 
+Handle.Start := 1; --We can refer to the buffer’s  components indirectly
+Handle.all := My_Buffer; --All refers to the complete record
+Handle.Start := Handle.all.Start;--Strictly an abbreviation
+```
+
+```Ada
+
+Type Cell is
+  record
+    Next: access Cell;
+    Value: Data;
+end record
+
+```
+
+```Ada
+
+Type Cell;   --Pre-Declaration;
+Type Cell_Ptr is access Cell;
+Type Cell is
+  record
+    Next: access Cell;
+    Value: Data;
+end record
+...
+List.Next := new Cell;
+
+```
+
+Access types often refer to record types as in these examples but can refer to any type. Access types may also be used to refer to subprograms and this is particularly important for certain repetitive operations and when communicating with programs in other languages.
