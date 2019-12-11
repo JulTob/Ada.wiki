@@ -9,6 +9,9 @@ Originally designed for the U.S. Department of Defense, Ada is used for applicat
 
 Ada was originally designed with three overriding concerns: **program reliability** and **maintenance**, programming as a **human** activity, and **efficiency**. 
 
+Ada has gained a reputation as being the language of choice when software **needs** to be correct.
+
+
 The first Ada standard was issued in 1983; it was subsequently revised and enhanced in 1995, 2005 and 2012, with each revision bringing useful new features:
 
 1995: Object Orientation Support.
