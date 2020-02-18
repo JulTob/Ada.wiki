@@ -1,47 +1,47 @@
-# Ada
+# 💃🏻 Ada
 
-> ## Guide for Ada <sub>2012</sub>
+> ## 📗 Guide for Ada <sub>2012</sub>
 [Ada](https://sites.google.com/view/learn-ada/ada-home)
 
-# Introduction
+# 💃🏻 Introduction
 
-Originally designed for the U.S. Department of Defense, Ada is used for applications where reliability is critical, such as Aerospace Control Systems.
+👩🏻‍🚀 Originally designed for the U.S. Department of Defense, Ada is used for applications where reliability is critical, such as Aerospace Control Systems.
 
-Ada was originally designed with three overriding concerns: **program reliability** and **maintenance**, programming as a **human** activity, and **efficiency**. 
+👩🏻‍🔬 Ada was originally designed with three overriding concerns: **program reliability** and **maintenance**, programming as a **human** activity, and **efficiency**. 
 
-Ada has gained a reputation as being the language of choice when software **needs** to be correct.
-
-
-The first Ada standard was issued in 1983; it was subsequently revised and enhanced in 1995, 2005 and 2012, with each revision bringing useful new features:
-
-1995: Object Orientation Support.
-
-2012: Contract Programming.
-
-Ada has gained a reputation as being the language of choice when software _**needs**_ to be correct.
-
-Ada es un lenguaje moderno diseñado para facilitar la escritura de aplicaciones de tiempo real y la programación de sistemas grandes <sup>1.1</sup> (programas de varios millones de líneas).   
-Va a permitir expresar de una manera amigable complejos conceptos de programación. Además, Ada tiene muchas características que ayudan a prevenir y detectar rápidamente los errores de programación.   
-> 1.1 Esto se conoce técnicamente como ''Programación a gran escala'' (en inglés ``programming in the large'' 
-
-Ada is a structured, **statically typed**, imperative, **wide-spectrum level** (low and abstract levels), **multi-paradigm**, **object-oriented**, ALGOL-like programming language, extended from Pascal and many other languages.   
-
-**Comprehensive as a high level language**, especially suited for the professional development of **large or critical programs** for which correctness and robustness are major considerations.
+👩🏻‍💻 Ada has gained a reputation as being the language of choice when software **needs** to be correct.
 
 
-Ada is a multi-paradigm language with support for object orientation and some elements of functional programming, but its core is a simple, coherent procedural/imperative language akin to C or Pascal.
+👸🏻 The first Ada standard was issued in 1983; it was subsequently revised and enhanced in 1995, 2005 and 2012, with each revision bringing useful new features:
 
-Ada is named after **_Augusta Ada Byron_** (often now known as Ada Lovelace), **first programmer in History**, and daughter of the poet Lord Byron. As such, is not an acronym, and only the **first letter is capitalized**. 
+🤹🏻‍♀️ 1995: Object Orientation Support.
 
-Ada has built-in language support for explicit concurrency, offering tasks, synchronous message passing, protected objects, and non-determinism. 
+👮🏻‍♀️ 2012: Contract Programming.
 
-Ada **incorporates the benefits of object-oriented** languages without incurring the pervasive overheads.
+👩🏻‍🚒 Ada has gained a reputation as being the language of choice when software _**needs**_ to be correct.
 
-Other notable features of Ada include: **strong typing**, **inherent reliability**, **modularity mechanisms** (packages), run-time checking, **parallel processing**, built in **exception handling**, the ability to provide **abstraction** through the package and **private type**, and **generics**.
+👩🏻‍✈️ Ada es un lenguaje moderno diseñado para facilitar la escritura de aplicaciones de tiempo real y la programación de sistemas grandes <sup>1.1</sup> (programas de varios millones de líneas).   
+👩🏻‍🔧 Va a permitir expresar de una manera amigable complejos conceptos de programación. Además, Ada tiene muchas características que ayudan a prevenir y detectar rápidamente los errores de programación.   
+> 1.1 Esto se conoce técnicamente como ''Programación a gran escala'' (en inglés "programming in the large") 
 
-Ada is particularly strong in areas such as **real-time applications**, **low-level hardware access**, and **safety-critical** software, as it has specialized design features, and **high reliability**.
+👩🏻‍🏭 Ada is a structured, **statically typed**, imperative, **wide-spectrum level** (low and abstract levels), **multi-paradigm**, **object-oriented**, ALGOL-like programming language, extended from Pascal and many other languages.   
 
-**Most errors are detected at compile-time** and of those remaining many are detected by **runtime** **constraints**. 
+👩🏻‍⚕️ **Comprehensive as a high level language**, especially suited for the professional development of **large or critical programs** for which correctness and robustness are major considerations.
+
+
+🦸🏻‍♀️ Ada is a multi-paradigm language with support for object orientation and some elements of functional programming, but its core is a simple, coherent procedural/imperative language akin to C or Pascal.
+
+💃🏻 Ada is named after **_Augusta Ada Byron_** (often now known as Ada Lovelace), **first programmer in History**, and daughter of the poet Lord Byron. As such, is not an acronym, and only the **first letter is capitalized**. 
+
+🧚🏻‍♀️ Ada has built-in language support for explicit concurrency, offering tasks, synchronous message passing, protected objects, and non-determinism. 
+
+🧙🏻‍♀️ Ada **incorporates the benefits of object-oriented** languages without incurring the pervasive overheads.
+
+👮🏻‍♀️ Other notable features of Ada include: **strong typing**, **inherent reliability**, **modularity mechanisms** (packages), run-time checking, **parallel processing**, built in **exception handling**, the ability to provide **abstraction** through the package and **private type**, and **generics**.
+
+💂🏻‍♀️ Ada is particularly strong in areas such as **real-time applications**, **low-level hardware access**, and **safety-critical** software, as it has specialized design features, and **high reliability**.
+
+🕵🏻‍♀️ **Most errors are detected at compile-time** and of those remaining many are detected by **runtime** **constraints**. 
 
 While Ada was originally targeted at **embedded** and **real-time systems**, the Ada 95 revision added **support for object-oriented** (including dynamic dispatch), numerical, **financial**, and **systems** programming. 
 
