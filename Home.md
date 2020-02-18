@@ -9,9 +9,9 @@
 
 👸🏻 The first Ada standard was issued in 1983; it was subsequently revised and enhanced in 1995, 2005 and 2012, with each revision bringing useful new features:
 
-🤹🏻‍♀️ 1995: Object Orientation Support.
+👩🏻‍⚖️ While Ada was originally targeted at **embedded** and **real-time systems**, the Ada 95 revision added **support for object-oriented** (including dynamic dispatch), numerical, **financial**, and **systems** programming. 
 
-👮🏻‍♀️ 2012: Contract Programming.
+👮🏻‍♀️ 2012: Introduces `Contract Programming`.
 
 👩🏻‍🚒 Ada has gained a reputation as being the language of choice when software _**needs**_ to be correct.
 
@@ -37,8 +37,6 @@
 💂🏻‍♀️ Ada is particularly strong in areas such as **real-time applications**, **low-level hardware access**, and **safety-critical** software, as it has specialized design features, and **high reliability**.
 
 🕵🏻‍♀️ **Most errors are detected at compile-time** and of those remaining many are detected by **runtime** **constraints**. 
-
-While Ada was originally targeted at **embedded** and **real-time systems**, the Ada 95 revision added **support for object-oriented** (including dynamic dispatch), numerical, **financial**, and **systems** programming. 
 
 With its **readability, scalability**, and being designed for **development of very large software systems**, Ada is a **good choice for open source development**.
 
