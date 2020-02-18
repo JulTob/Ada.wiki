@@ -5,12 +5,7 @@
 
 # 💃🏻 Introduction
 
-👩🏻‍🚀 Originally designed for the U.S. Department of Defense, Ada is used for applications where reliability is critical, such as Aerospace Control Systems.
-
-👩🏻‍🔬 Ada was originally designed with three overriding concerns: **program reliability** and **maintenance**, programming as a **human** activity, and **efficiency**. 
-
-👩🏻‍💻 Ada has gained a reputation as being the language of choice when software **needs** to be correct.
-
+👩🏻‍🚀 Originally designed for the U.S. Department of Defense, Ada was originally designed with three overriding concerns: **program reliability** and **maintenance**, programming as a **human** activity, and **efficiency**, such as Aerospace Control Systems.
 
 👸🏻 The first Ada standard was issued in 1983; it was subsequently revised and enhanced in 1995, 2005 and 2012, with each revision bringing useful new features:
 
