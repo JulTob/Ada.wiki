@@ -7,12 +7,6 @@
 
 👩🏻‍🚀 Originally designed for the U.S. Department of Defense, Ada was originally designed with three overriding concerns: **program reliability** and **maintenance**, programming as a **human** activity, and **efficiency**, such as Aerospace Control Systems.
 
-👸🏻 The first Ada standard was issued in 1983; it was subsequently revised and enhanced in 1995, 2005 and 2012, with each revision bringing useful new features:
-
-👩🏻‍⚖️ While Ada was originally targeted at **embedded** and **real-time systems**, the Ada 95 revision added **support for object-oriented** (including dynamic dispatch), numerical, **financial**, and **systems** programming. 
-
-👮🏻‍♀️ 2012: Introduces `Contract Programming`.
-
 👩🏻‍🚒 Ada has gained a reputation as being the language of choice when software _**needs**_ to be correct.
 
 👩🏻‍✈️ Ada es un lenguaje moderno diseñado para facilitar la escritura de aplicaciones de tiempo real y la programación de sistemas grandes <sup>1.1</sup> (programas de varios millones de líneas).   
