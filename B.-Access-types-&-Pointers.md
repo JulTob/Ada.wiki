@@ -10,8 +10,48 @@ Ada access types must explicitly indicate the type of data to which they refer.
 x : aliased float;
 px : access float := x'access;
 ```
-
+```Ada
+type Integer_Access is access Integer;
+```
 ***
+```Ada
+Handle: access Buffer_type;
+                    
+...
+Handle := new Buffer_Type; --Allocates a new buffer in the storage pool 
+Handle.Start := 1; --We can refer to the buffer’s  components indirectly
+Handle.all := My_Buffer; --All refers to the complete record
+Handle.Start = Handle.all.Start;
+-- Always True. Strictly speaking, an abbreviation
+```
+
+```Ada
+
+Type Cell is
+  record
+    Next: access Cell;
+    Value: Data;
+end record
+
+```
+
+```Ada
+
+Type Cell;   --Pre-Declaration;
+Type Cell_Ptr is access Cell;
+Type Cell is
+  record
+    Next: access Cell;
+    Value: Data;
+end record
+...
+List.Next := new Cell;
+
+```
+
+Access types often refer to record types as in these examples but can refer to any type. Access types may also be used to refer to subprograms and this is particularly important for certain repetitive operations and when communicating with programs in other languages.
+
+
 
 ```Ada
 
@@ -50,38 +90,3 @@ Type String is array (Positive range <>) of Character;
 ```Ada
 type Integer_Access is access Integer;
 ```
-```Ada
-Handle: access Buffer_type;
-                    
-...
-Handle := new Buffer_Type; --Allocates a new buffer in the storage pool 
-Handle.Start := 1; --We can refer to the buffer’s  components indirectly
-Handle.all := My_Buffer; --All refers to the complete record
-Handle.Start := Handle.all.Start;--Strictly an abbreviation
-```
-
-```Ada
-
-Type Cell is
-  record
-    Next: access Cell;
-    Value: Data;
-end record
-
-```
-
-```Ada
-
-Type Cell;   --Pre-Declaration;
-Type Cell_Ptr is access Cell;
-Type Cell is
-  record
-    Next: access Cell;
-    Value: Data;
-end record
-...
-List.Next := new Cell;
-
-```
-
-Access types often refer to record types as in these examples but can refer to any type. Access types may also be used to refer to subprograms and this is particularly important for certain repetitive operations and when communicating with programs in other languages.
