@@ -6,6 +6,23 @@ Parameter Mode | Explanation
 **`out`**| Assigns a value to it in the output environment. Uninitialized.
 ___`in out`___ | Reads to Initialize the parameter, but can be overwritten with new values in the environment.
 
+# Default value
+When omitted the value, it will take the default value.
+```Ada
+procedure Example 
+ ( X: Integer; 
+   Y: Integer := 0;
+   Z: Integer := 1);     
+```
+
+# Calling
+You can call a process in different ways:
+```Ada
+Example (1,2,3); --Ordered X,Y,Z
+Example (1); --Will take default values
+Example ( Z=> 2, X => 1 , Y => 0); --Named parameter association         
+```
+
 
 ```Ada
 
