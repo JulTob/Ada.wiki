@@ -1,6 +1,6 @@
 # Access types <sub>Pointers</sub>
 
-Access types are like pointers.   
+Access types are _like_ pointers.   
 
 Access objects are used to call other objects by reference. In the same ways the web page URL, or a house address, allows access to the web page or hause. It is like referring to a book’s chapter by its page number.
 
