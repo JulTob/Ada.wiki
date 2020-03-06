@@ -87,6 +87,4 @@ I := B2’Last;  --is 16, Last Index
 Type String is array (Positive range <>) of Character;
 --Indefinite length
 ```
-```Ada
-type Integer_Access is access Integer;
-```
+
