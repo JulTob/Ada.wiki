@@ -1,3 +1,12 @@
+# Parameter Modes
+
+Parameter Mode | Explanation
+:--|--
+*`in`*   | Read Only, treated as constant in the process. Default when omitted.
+**`out`**| Assigns a value to it in the output environment. Uninitialized.
+___`in out`___ | Reads to Initialize the parameter, but can be overwritten with new values in the environment.
+
+
 ```Ada
 
 --Non working example of a procedure syntaxis
