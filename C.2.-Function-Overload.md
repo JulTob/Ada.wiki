@@ -70,3 +70,31 @@ begin --hello_function_overload
 end hello_function_overload;
 
 ```
+
+
+```Ada
+-- Triple
+-- Demonstrates function overloading
+
+WITH Text_Io;                  USE Text_Io;
+WITH Ada.Integer_Text_IO;      USE Ada.Integer_Text_IO;
+
+PROCEDURE TripleV2 IS
+
+   FUNCTION Triple (Inp : Integer) RETURN Integer IS
+   BEGIN
+      RETURN Inp * 3;
+   END;
+
+   FUNCTION Triple (Inp : Integer) RETURN String IS
+      InpS : string := Integer'image(Inp);
+   BEGIN
+      RETURN InpS & InpS & InpS;
+   END;
+
+BEGIN
+   Put( "Tripling 5: "); Ada.integer_text_io.Put(Triple(5), 1); New_Line(2);
+   Put( "Tripling 'gamer': "); text_io.Put(Triple(5)); New_Line;
+END;
+
+```
