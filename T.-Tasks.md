@@ -44,3 +44,5 @@ End test;
 
 
 ```
+
+The output of this program will mix output from both tasks.
