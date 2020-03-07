@@ -1,24 +1,46 @@
+Tasks happen at the same time and simultaniusly to the main program.
+
 ```Ada
 with Text_IO; Use Text_IO;
 
-Procedure Creatures is
-   Task Bird;  
-   -- One task, called bird
-   Task Body Bird is
-      speed : duration := 1.0;
-   Begin
-      put_line("I am a bird and I twitter");
-      Loop
-            Delay speed;   -- slow it down so you can watch the bird move
-            Put_line("Twitter twitter");  -- blank the previous position
-      end loop;
-   End Bird;
-Begin
--- The task is activated in parallel with the main prog.
+Procedure test is
 
-   Null;  
+   Task drink;
+   -- One task, called bird
+   Task Body drink is
+      speed : duration := 1.0;
+      i : Integer := 100;
+   Begin
+      Loop
+        put_line("There's " &  Integer'Image(i) & " bottles in the wall");
+        put_line("I drink one bottle.");
+        i := i - 1;
+        Delay speed;   -- slow it down so you can watch the bird move
+      end loop;
+   End Drink;
+
+
+   Task eat;
+   -- One task, called bird
+   Task Body Eat is
+      speed : duration := 5.0;
+      i : Integer := 20;
+   Begin
+      Loop
+        put_line("There's " &  Integer'Image(i) & " eggs in the shelf");
+        put_line("I eat one egg.");
+        i := i - 1;
+        Delay speed;   -- slow it down so you can watch the bird move
+      end loop;
+   End Eat;
+
+Begin
+-- The tasks are activated in parallel with the main prog.
+
+   Null;
    -- The main program has nothing to do - it just waits
    -- for the task to finish.
-End Creatures;
+End test;
+
 
 ```
