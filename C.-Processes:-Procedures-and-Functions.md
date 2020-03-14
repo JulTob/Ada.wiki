@@ -25,7 +25,7 @@ Processes can be declared in any declarative part.
 
 
 
-```
+```Ada
 procedure Say_Hi is
   Hi : string := "Hi!";
   begin
