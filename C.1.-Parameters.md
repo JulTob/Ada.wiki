@@ -39,6 +39,8 @@ X := 1;
 Y := X; 
 --  Okay. Can read X and modify Y.
 
+Z := 1;
+--  Always initialize.
 Z := Z + 1; 
 --  Okay. Can read and write an in out parameter.
 
