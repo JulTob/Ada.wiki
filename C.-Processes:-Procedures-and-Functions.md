@@ -29,7 +29,10 @@ procedure Say_Hi is
 
 ```
 ```Ada
-
+function Double(I: Integer) is
+  begin
+    return 2*I;
+  end Double;
 ```
 
 
@@ -37,4 +40,21 @@ Procedures and Functions can be **overloaded**, and they will be chosen dependin
 
 Notice that Ada does not require (or even allow) you to use an empty parameter list on functions that take no parameters. This means that function End_Of_File looks like a variable when it is used. This is considered a feature; it means that read-only variables can be replaced by parameterless functions without requiring any modification of the source code that uses that variable.
 
+# return
+Return is used to determine the value a function gives back, finishing execution, or to halt a procedure.
 
+Note both cases terminate the process.
+```Ada
+procedure Send_Text(S: String) is
+  begin
+    if S = "" then return; end if;
+    --  Avoid sending an empty String;
+  ...
+
+```
+; – Now, it is true that you cannot return a value from a
+procedure, but that does not mean that you cannot return from one
+without a value. What this does is that it simply goes back to the
+caller. You do not need an explicit call of this nature at the end of the
+procedure, but if you have several if statements and want to return
+after a specific condition is met, then this is how you would do it
