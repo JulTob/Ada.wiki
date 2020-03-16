@@ -46,3 +46,9 @@ End test;
 ```
 
 The output of this program will mix output from both tasks.
+
+```Ada
+-- terminate this process
+  Ada.Task_Identification.Abort_Task(
+        Ada.Task_Identification.Current_Task);
+```
