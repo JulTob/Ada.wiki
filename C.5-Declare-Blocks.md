@@ -6,6 +6,7 @@ There can be blocks of code with defined scope declared in the fly by the codewo
 function random_integer(
   Min: in Integer;
   Max: in Integer)
+  return Integer is
   -- This is the place for contract clouses for input
   ---- Reinforce Min <= Max
   begin 
