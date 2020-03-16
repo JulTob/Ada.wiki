@@ -15,4 +15,5 @@ Face: Faces:= 1;
 ...
 Randint.Reset( Gen => Dice);
 Face:= Randint.Random(Gen => Dice);
+Face:= Randint.Random(Dice);
 ```
