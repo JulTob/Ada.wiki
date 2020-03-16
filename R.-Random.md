@@ -6,6 +6,7 @@ subtype Faces is Positive range 1 .. 20;
 
 package Randint is new
    Ada.Numerics.Discrete_Random(Result_Subtype => Integer);
+   -- Creates a custom object-package
 ...
 
 Dice: Randint.Generator;
