@@ -5,7 +5,10 @@
 
 # 💃🏻 Introduction
 
-👩🏻‍🚀 Originally designed for the U.S. Department of Defense, Ada was originally designed with three overriding concerns: **program reliability** and **maintenance**, programming as a **human** activity, and **efficiency**, such as Aerospace Control Systems.
+👩🏻‍🚀 Originally designed for the U.S. Department of Defense, Ada was originally designed with three overriding concerns: 
++ **Program reliability** and **maintenance**
++ Programming as a **human** activity
++ **Efficiency**, such as in _Aerospace Control Systems_.
 
 👩🏻‍🚒 Ada has gained a reputation as being the language of choice when software _**needs**_ to be correct.
 
