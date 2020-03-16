@@ -4,14 +4,14 @@ with Ada.Numerics.Discrete_Random;
 
 subtype Faces is Positive range 1 .. 20;
 
-package Randint is new
+package Randice is new
    Ada.Numerics.Discrete_Random(Result_Subtype => Faces);
    -- Creates a custom object-package
 ...
 
-Dice: Randint.Generator;
+Dice: Randice.Generator;
 Face: Faces:= 1;
 ...
-Randint.Reset( Gen => Dice);
-Face:= Randint.Random(Gen => Dice);
+Randice.Reset( Gen => Dice);
+Face:= Randice.Random(Gen => Dice);
 ```
