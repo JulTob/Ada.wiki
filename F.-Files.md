@@ -19,3 +19,27 @@ Procedure ReadFile is
 
 
 ```
+
+```Ada
+
+  --  Create a file and write some text to it.
+
+with text_io; use text_io;
+With Ada.Directories; use Ada.Directories;
+
+Procedure WriteFile is
+  File : File_type;   -- File_type is defined in Text_io
+  begin
+     if Exists( "MyFile.txt" ) then
+        Put_Line("File already exists");
+        return;
+        End if;
+     Create( File, OUT_file, "MyFile.txt" );
+     Put_line( File, "# MyFile" );
+     Put_line( File, "> A sample text file.");
+     Put_line( File, " This program demonstrates how");
+     Put_line( File, " to create and write to a disk");
+     Put_line( File, " text file.");
+     Close(File);
+  End WriteFile;
+```
