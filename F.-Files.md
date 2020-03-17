@@ -4,7 +4,7 @@
 
 with text_IO; use text_IO;
 
-Procedure ReadFile IS
+Procedure ReadFile is
    File: File_type; -- File Handler
    Line: String(1..150);
    Last: Integer;
