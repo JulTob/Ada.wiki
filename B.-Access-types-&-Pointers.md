@@ -1,8 +1,10 @@
 # Access types <sub>Pointers</sub>
 
-Access types are _like_ pointers.   
+An `access` is just like an address. You can say _the house at the address '13 Paper Street'_ instead of having to show the actual house. Just like humans live in houses, data objects _live_ in memory spaces. 
 
-Access objects are used to call other objects by reference. In the same ways the web page URL, or a house address, allows access to the web page or hause. It is like referring to a book’s chapter by its page number.
+> Note for C(++): Access types are _like_ pointers.   
+
+Access objects are used to call other objects by reference. In the same ways the web page URL, or the house address, allows access to the web page or the house. It is like referring to a book’s chapter by its page number.
 
 Ada access types must explicitly indicate the type of data to which they refer.
 
@@ -88,3 +90,21 @@ Type String is array (Positive range <>) of Character;
 --Indefinite length
 ```
 
+These pointers can be used
+to point to a variable that is a limited type or an object that is dynamically allocated on
+the heap, assuming that the object is very large and making multiple copies of it either
+cannot be done or is not recommended.
+
+> The main difference to pointers is that you cannot do arithmetics to an Access. You cannot go beyond it's intended space, just as you can't go to a page on the next book by keep reading after you finish a book. 
+
+> This prevents memory leaks altogether.
+
+```Ada
+with Ada.Unchecked_Deallocation;
+with Ada.Text_IO;
+
+procedure Access_Type_Example is
+  type Int_Access is access all Integer;
+  type Flt_Access is access all Float;
+  type Str_Access is access all String;
+```
