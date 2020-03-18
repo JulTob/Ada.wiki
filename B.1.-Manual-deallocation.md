@@ -24,7 +24,22 @@ procedure TestAccess is
     end TestAccess;
 
 ```
-
+“all” keyword is included. With this, the type Int_Access
+is understood to be able to take any other integer’s memory
+(within certain limits). Basically, if you have a variable that was
+not allocated dynamically, you can grab its address and assign it
+to this integer access type. Without this keyword, Int_Access can
+only have dynamically allocated pieces of memory assigned to it
+(this can be a desired feature if you want the access type to be very
+limited in scope).
+It is not recommended that you use “all.” It’s far better to allocate
+the memory and then copy into it a value. The reason is if you
+assign the address of a variable that is within the scope of a
+method, when the scope of the said method is finished, that piece
+of memory will be deallocated and you will have an access type
+pointing to an unknown piece of virtual memory. Let’s just say,
+if your application enters an uncertain state down the road, this
+could be why.
 
 ```Ada
 with Ada.Unchecked_Deallocation;
