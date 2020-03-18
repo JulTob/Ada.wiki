@@ -39,5 +39,6 @@ begin
 begin
  Ada.Numerics.Float_Random.Reset(Seed);
  
- return 10.0 + (Ada.Numerics.Float_Random.Random(Seed) * 40.0);
+ return ( Ada.Numerics.Float_Random.Random(Seed) );
+ -- in the range 0.0 .. 1.0
 ```
