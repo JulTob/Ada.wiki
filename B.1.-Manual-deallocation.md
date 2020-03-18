@@ -89,9 +89,12 @@ the derived access type.
 The `new` operation is what grabs
 a piece of RAM on the heap and assigns its access to this access
 type variable.
-Keep in mind the order of how RAM is allocated. First, the record
-pointer is assigned a piece of memory. Second, all of the internal
-access types are allocated some storage
+
+If you were to do things out of order, a runtime exception would
+be thrown stating that attempting to manipulate the memo
+
+
+
 
 
 
