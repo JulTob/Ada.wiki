@@ -41,6 +41,21 @@ pointing to an unknown piece of virtual memory. Let’s just say,
 if your application enters an uncertain state down the road, this
 could be why.
 
+variable is
+aliased. Making a variable aliased tells the compiler that this
+value needs to be in RAM because later on you would like to get a
+pointer aimed at its value. In effect, this will prevent the variable
+from being assigned to a register in your CPU since its access type
+is what we are after
+
+
+
+
+
+
+
+
+
 ```Ada
 with Ada.Unchecked_Deallocation;
 with Ada.Text_IO;
