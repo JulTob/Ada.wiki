@@ -109,17 +109,27 @@ procedure TestAccess is
   type Int_Access is access Integer;
 
   int: Int_access;
-
+  alint: aliased Integer := 12;
   --procedure Deallocate is new Ada.Unchecked_Deallocation( int, Int_Access);
 
   begin
 
     int:= new Integer'(7);
 
+
     --  Deallocate(int);
+    int:= alint'Access;
+
 
     Put(Integer'Image(int.all));
+    Put(Integer'Image(alint));
     end TestAccess;
 
 
 ```
+Test_Int : aliased Integer := 94; – Test_Int variable is
+aliased. Making a variable aliased tells the compiler that this
+value needs to be in RAM because later on you would like to get a
+pointer aimed at its value. In effect, this will prevent the variable
+from being assigned to a register in your CPU since its access type
+is what we are after.
