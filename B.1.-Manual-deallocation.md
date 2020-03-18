@@ -48,6 +48,9 @@ pointer aimed at its value. In effect, this will prevent the variable
 from being assigned to a register in your CPU since its access type
 is what we are after
 
+If you make an array aliased, you will only ensure that the entire array will
+be pointed at, but its individual elements will not be (remember, you cannot do
+pointer arithmetic in order to iterate over its parts).
 
 
 
