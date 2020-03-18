@@ -101,8 +101,6 @@ cannot be done or is not recommended.
 
 
 ```Ada
-
-with Ada.Unchecked_Deallocation;
 with Ada.Text_IO;
 use Ada.Text_IO;
 
@@ -110,19 +108,18 @@ procedure TestAccess is
 
   type Int_Access is access Integer;
 
-  int1: Int_access;
-  int2: Int_Access;
---  procedure Deallocate is new Ada.Unchecked_Deallocation( int, Int_Access);
+  int: Int_access;
+
+  --procedure Deallocate is new Ada.Unchecked_Deallocation( int, Int_Access);
 
   begin
 
-    int1:= new Integer'(7);
-    int2:= int1;
-    int2.all:= 3;
+    int:= new Integer'(7);
+
     --  Deallocate(int);
 
-    Put(Integer'Image(int1.all));
-    Put(Integer'Image(int2.all));
-
+    Put(Integer'Image(int.all));
     end TestAccess;
+
+
 ```
