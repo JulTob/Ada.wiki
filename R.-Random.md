@@ -20,3 +20,24 @@ Randint.Reset( Gen => Dice);
 Face:= Randint.Random(Gen => Dice);
 Face:= Randint.Random(Dice);
 ```
+
+
+```Ada
+ subtype Values is Natural range 10..50;
+ package Random_Values is new  Ada.Numerics.Discrete_Random(Result_Subtype => Random_Values);
+
+ Dice: Random_Values.Generator;
+begin
+ Random_Values.Reset(Gen => Dice);
+ 
+ return Natural(Random_Values.Random(Gen => Dice));
+
+```
+
+```Ada
+ Seed: Ada.Numerics.Float_Random.Generator;
+begin
+ Ada.Numerics.Float_Random.Reset(Seed);
+ 
+ return 10.0 + (Ada.Numerics.Float_Random.Random(Seed) * 40.0);
+```
