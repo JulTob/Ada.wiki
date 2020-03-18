@@ -78,7 +78,20 @@ be pointed at, but its individual elements will not be (remember, you cannot do
 pointer arithmetic in order to iterate over its parts).
 
 
+The Deallocate
+procedure is unique in that it gives you the ability to free up
+memory that you have piled on the heap. This is crucial in order
+to free up consumed RAM; otherwise, your program (after some
+time) will simply run out of free memory and crash.
+In order to create one, the type of the variable is needed as well as
+the derived access type.
 
+The `new` operation is what grabs
+a piece of RAM on the heap and assigns its access to this access
+type variable.
+Keep in mind the order of how RAM is allocated. First, the record
+pointer is assigned a piece of memory. Second, all of the internal
+access types are allocated some storage
 
 
 
