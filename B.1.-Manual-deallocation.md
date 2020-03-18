@@ -91,7 +91,8 @@ a piece of RAM on the heap and assigns its access to this access
 type variable.
 
 If you were to do things out of order, a runtime exception would
-be thrown stating that attempting to manipulate the memo
+be thrown stating that attempting to manipulate the memory
+location of an unallocated piece of RAM is not possible.
 
 
 
