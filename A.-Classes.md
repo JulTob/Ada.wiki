@@ -15,9 +15,13 @@ end record;
 
 # Constructors
 
-Constructors are functions that return objects of the class typw, instantiated to some values.
+Constructors are functions that return objects of the class record, instantiated to some values.
 
 ```
 function new_Web_Page return Web_Page is
 ...
 ```
+
+# Destructors.
+Usually automated, processes that deallocate the memory taken by the record object.
+
