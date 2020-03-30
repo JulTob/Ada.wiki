@@ -107,6 +107,8 @@ use Ada.Text_IO;
 procedure TestAccess is
 
   type Int_Access is access Integer;
+  -- type Int_Access is access all Integer;
+
 
   int: Int_access;
   alint: aliased Integer := 12;
