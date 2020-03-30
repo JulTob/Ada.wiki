@@ -51,7 +51,7 @@ procedure Save_Record is
    Jane.Name := Ada.Strings.Unbounded.To_Unbounded_String("Jane Doe");
    Jane.Age := 25;
  
-  Save(Jane);
+  Save(Jane, "Jane.data.json");
 
 end Save_Record;
 
