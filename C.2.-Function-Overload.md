@@ -4,6 +4,8 @@ Primitive functions can be overwritten for a new type instead of just heritage f
 ```Ada
 use type NewType; --Brings primitives to scope.
 
+function "=" (Left : NewType, Right : NewType) return Boolean;
+
 function "+"(Left,Right : NewType) return NewType;
 
 function "-"(Left,Right : NewType) return NewType;
