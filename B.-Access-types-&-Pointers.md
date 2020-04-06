@@ -2,6 +2,15 @@
 
 An `access` is just like an address. You can say _the house at the address '13 Paper Street'_ instead of having to show the actual house. Just like humans live in houses, data objects _live_ in memory spaces. 
 
+```Ada
+type Integer_Access is access Integer;
+ Int: Integer_Access := new Integer;
+ Int0: Integer_Access := new Integer'(0);
+...
+  Int.all := 3;
+  -- Int allocates a 3
+```
+
 > Note for C(++): Access types are _like_ pointers.   
 
 Access objects are used to call other objects by reference. In the same ways the web page URL, or the house address, allows access to the web page or the house. It is like referring to a book’s chapter by its page number.
@@ -12,18 +21,31 @@ Ada access types must explicitly indicate the type of data to which they refer.
 x : aliased float;
 px : access float := x'access;
 ```
-Declaring a variable as `aliased` means it can be referenced by its access. Just like the city's government assigns a house an address, aliasing asks the computer's government (the Operating System) to assign this variable an address, so it may send letters to it.
+Declaring a variable as `aliased` means it can be referenced by its access. Just like the city's government assigns a house an address, aliasing asks the computer's government (the Operating System) to assign this variable an address, so it may send letters to it. 
+
+THIS MEANS THE OBJECT RESIDES IN MEMORY (not in registers, or optimized out of the program).
+
+The postman has to know how to go to a house, in the same way, an access type has to know to search in memory. To differentiate from _register access variables_, who build their own objects in registers, the type has to be declared as `access all`.
+
+To access a constant, meaning the value accessed will not change, is best to declare as `access constant`.
+
+
+> ```Ada
+> type Integer_Access is access all Integer;
+> Var: aliased Integer;
+> Ptr: Intege_Access := Var'Access;
+> Cons: Constant Integer := 3.14;
+> Pass: access constant := Cons'Access;
+> ```
+> Similar to pointers, accesses differ in that accessibility is checked beforehand. Objects out of scope will not be able to be accessed.
+> > THIS PREVENTS MEMORY LEAKS 
+> > > You can, theoretically, produce a program with memory leaks in Ada, but you have to go really far out of the way to make it so.
+
+
+
 ***
 
 
-```Ada
-type Integer_Access is access Integer;
- Int: Integer_Access := new Integer;
- Int0: Integer_Access := new Integer'(0);
-...
-  Int.all := 3;
-  -- Int allocates a 3
-```
 ***
 ```Ada
 Handle: access Buffer_type;
