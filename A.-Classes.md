@@ -25,3 +25,22 @@ function new_Web_Page return Web_Page is
 # Destructors.
 Usually automated, processes that deallocate the memory taken by the record object.
 
+# Class as Access to structures
+
+Another definition of classes is just `accesses to structures`. THese can be defined as follows:
+```Ada
+declare
+   type R is Record
+      A, B: Integer
+      end record;
+   type C is access R;
+   Obj1, Obj2: C;
+   begin
+     Obj1 := new R;
+     Obj1.A := 0;
+     Obj2 := Obj1;  
+       -- They Point to the same object! -- Java style
+     Obj2.A:= 1;
+       -- Obj1.A is also 1 now
+     end;
+```
