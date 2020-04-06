@@ -35,6 +35,8 @@ declare
       end record;
    type C is access R;
    Obj1, Obj2: C;
+   type A_int is access Integer;
+   int: A_int := new Integer;
    begin
      Obj1 := new R;
      Obj1.A := 0;
@@ -42,5 +44,14 @@ declare
        -- They Point to the same object! -- Java style
      Obj2.A:= 1;
        -- Obj1.A is also 1 now
+
+     -- Content access
+     Obj1.all := (1,0);
+     Obj2.all := Obj1.all;
+     Obj2.A := Obj1.all.A; 
+     -- The .all append is optionall if clear it mean 
+     int.all := 0;
+     -- Specifically refers to cocntent
+     -- int := 0 mightn semantically mean "Ground-pointer"
      end;
 ```
