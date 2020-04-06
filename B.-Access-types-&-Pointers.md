@@ -14,6 +14,11 @@ px : access float := x'access;
 ```
 ```Ada
 type Integer_Access is access Integer;
+ Int: Integer_Access := new Integer;
+ Int0: Integer_Access := new Integer'(0);
+...
+  Int.all := 3;
+  -- Int allocates a 3
 ```
 ***
 ```Ada
