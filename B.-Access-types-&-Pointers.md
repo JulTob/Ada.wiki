@@ -12,6 +12,10 @@ Ada access types must explicitly indicate the type of data to which they refer.
 x : aliased float;
 px : access float := x'access;
 ```
+Declaring a variable as `aliased` means it can be referenced by its access. Just like the city's government assigns a house an address, aliasing asks the computer's government (the Operating System) to assign this variable an address, so it may send letters to it.
+***
+
+
 ```Ada
 type Integer_Access is access Integer;
  Int: Integer_Access := new Integer;
