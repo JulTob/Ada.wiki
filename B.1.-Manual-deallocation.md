@@ -9,6 +9,7 @@ procedure TestAccess is
 
   int1: Int_access;
   int2: Int_Access;
+  int3: Int_Access := new Integer;
   procedure Free
     is new Ada.Unchecked_Deallocation(
       Integer,
@@ -17,7 +18,8 @@ procedure TestAccess is
   alint: aliased Integer := 12;
 
   begin
-
+    Free (int3);
+   
     int1:= new Integer'(7);
     int2:= int1;
     int2.all:= 3;
