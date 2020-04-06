@@ -21,4 +21,13 @@ function Division( Up, Down: Float) return Float
          -- so it checks in a boundary.
     ...
 ```
+```Ada
+procedure Inc(V: in out Integer)
+   with 
+      Pre => 
+         V < Integer'Last,
+      Post =>
+         V = V'OLD +1;
+```
 
+`V'Old` is the value V had **before** entering the procedure.
