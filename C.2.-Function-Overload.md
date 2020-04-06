@@ -4,24 +4,24 @@ Primitive functions can be overwritten for a new type instead of just heritage f
 ```Ada
 use type NewType; --Brings primitives to scope.
 
-function “+”(Left,Right : NewType) return NewType;
+function "+"(Left,Right : NewType) return NewType;
 
-function “-”(Left,Right : NewType) return NewType;
+function "-"(Left,Right : NewType) return NewType;
 
-function “*”(Left,Right : NewType) return NewType;
+function "*"(Left,Right : NewType) return NewType;
 
-function “/”(Left,Right : NewType) return NewType;
+function "/"(Left,Right : NewType) return NewType;
 Divide_By_Zero : Exception;
-function “/”(Left,Right : NewType) return NewType is
+function "/"(Left,Right : NewType) return NewType is
 begin
    if Right = 0 then
       raise Divide_By_Zero;
    end if;
    ...
-end “/”;
+end "/";
 
 when NPackage.Divide_By_Zero => 
-    Put_Line(“Division By Zero”);
+    Put_Line("Division By Zero");
 
 ```
 
