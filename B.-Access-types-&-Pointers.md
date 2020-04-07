@@ -11,9 +11,17 @@ type Integer_Access is access Integer;
   -- Int allocates a 3
 ```
 
+An access-type is used to dynamically
+create objects during execution.
+
 > Note for C(++): Access types are _like_ pointers.   
+ An access value provides the location 
+ of an object which has been created by
+ an allocator.
 
 Access objects are used to call other objects by reference. In the same ways the web page URL, or the house address, allows access to the web page or the house. It is like referring to a book’s chapter by its page number.
+
+
 
 Ada access types must explicitly indicate the type of data to which they refer.
 
