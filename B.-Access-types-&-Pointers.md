@@ -168,8 +168,10 @@ procedure TestAccess is
 
 
 ```
-Test_Int : aliased Integer := 94; – Test_Int variable is
-aliased. Making a variable aliased tells the compiler that this
+```Ada
+Test_Int : aliased Integer := 94; --  Test_Int variable is aliased.
+``` 
+Making a variable aliased tells the compiler that this
 value needs to be in RAM because later on you would like to get a
 pointer aimed at its value. In effect, this will prevent the variable
 from being assigned to a register in your CPU since its access type
