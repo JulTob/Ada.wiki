@@ -24,7 +24,7 @@ Once declared, primitives can be called like any subprogram with every necessary
 declare
    V : T;
   begin
-   V.P1;
+   V.P1; -- Wait what?? -- Check later
   end;
 ```
 
