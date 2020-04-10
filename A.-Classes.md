@@ -4,6 +4,32 @@ Inside it, you define the objects, the constructors, the methods and functions.
 
 A class is the abstract collection of all these to one specific idea or concept.
 
+> A class in C++ or Java corresponds to a tagged type in Ada.
+
+```ADA
+type T is tagged record
+   V, W : Integer;
+  end record;
+
+type T_Access is access all T;
+
+function F (V: T) return Integer;
+procedure P1 (Pnt: access T);
+procedure P2 (Pnt: T_Access);
+-- Note that P2 is not a primitive of T—it does not have any parameters of type T. 
+-- Its parameter is of type T_Access, which is a different type.
+```
+Once declared, primitives can be called like any subprogram with every necessary parameter specified,  or called using prefix notation. For example:
+```Ada
+declare
+   V : T;
+  begin
+   V.P1;
+  end;
+```
+
+
+
 
 ```Ada
 type C (discriminant : type) is new parent_class 
@@ -12,6 +38,8 @@ with record
   --  Declarations
 end record; 
 ```
+
+
 
 # Constructors
 
