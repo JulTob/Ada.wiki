@@ -10,7 +10,7 @@ type Integer_Access is access Integer;
 ...
   Int.all := 3;
   -- Int allocates a 3
-  Integer_Text_Io.Put(Int.all);       
+  Integer_Text_IO.Put(Int.all);       
 
 ```
 
