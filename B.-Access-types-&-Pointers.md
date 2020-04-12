@@ -10,6 +10,7 @@ type Integer_Access is access Integer;
 ...
   Int.all := 3;
   -- Int allocates a 3
+Put(Integer'Image(Int.All));
 ```
 
 An access-type is used to dynamically
