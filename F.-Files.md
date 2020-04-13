@@ -6,10 +6,12 @@ with text_IO; use text_IO;
 
 Procedure ReadFile is
    File: File_type; -- File Handler
+   File_Name: String := "file.txt"; -- Unbounded String?
    Line: String(1..150);
    Last: Integer;
    Begin
-      Open(File, IN_file, "MyText.txt" );
+      Open(File, IN_file, File_Name );
+        -- Ada.Text_IO.In_File -- is the File Usage mode
       While NOT End_of_file( File ) loop
          Get_line( File, Line, Last );
          Put_line( Line( 1 .. Last ) );
