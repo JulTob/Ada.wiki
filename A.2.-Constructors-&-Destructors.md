@@ -13,6 +13,8 @@ type T is new Ada.Finalization.Controlled with record
  end record;
 
 procedure Initialize (Self : in out T) is
+-- Initialuze = Constructor
+-- Finalize
 begin
  Put_Line ("Compute");
  Self.F := 0;
