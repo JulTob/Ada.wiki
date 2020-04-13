@@ -45,3 +45,16 @@ Procedure WriteFile is
      Close(File);
   End WriteFile;
 ```
+
+# IO Exceptions
+```Ada
+ while not Finish loop
+      begin
+	 Line := ASU.To_Unbounded_String(Ada.Text_IO.Get_Line(File));
+	 Ada.Text_IO.Put_Line(ASU.To_String(Line));
+      exception
+	 when Ada.IO_Exceptions.End_Error =>
+	 Finish := True;
+       end;
+     end loop;
+```
