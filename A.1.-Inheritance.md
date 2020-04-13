@@ -7,9 +7,12 @@ type Root is tagged record
 
 procedure Meth(Self: Root);
 
+procedure R_Meth(Self: Root'class);
+
 papa : Root;
 ...
 papa.Meth;
+papa.R_Meth;
 ```
 ```Ada
 type A_Tree is new Root with record
@@ -25,4 +28,5 @@ type A_Tree is new Root with record
 ...
   Child.Meth;
   Child.A_Meth;
+  Child.R_Meth;
 ```
