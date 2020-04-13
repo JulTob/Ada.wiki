@@ -6,18 +6,28 @@ The pipe works by Arguments.
 
 ```Ada
 with Ada.Command_Line;
+-- THese two next will come in handy
+with Ada.Text_IO;
+with Ada.Strings.Unbounded;
 
 package CL renames Ada.Command_Line;
+Package SU renames Ada.Strings.Unbounded; use type SU.Unbounded_String;
 
 Command_Error: exception;
 
--- Check input 
+-- Check input size -- Always!
  if CL.Argument_Count /= 1 then
+    -- Only accept Call with no arguments
     raise Command_Error;
     end if;
 
 -- Access Arguments
-Var := String'Value( CL.Argument(1) )
+Put( CL.Argument(1) )
+  -- CL.Argument is an array of strings, with the words of the call
+  ---- CL.Argument(1) is the name of the program
+
+
+
 
 
 exception   
