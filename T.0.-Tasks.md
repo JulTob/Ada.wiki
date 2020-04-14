@@ -63,3 +63,21 @@ procedure Main is
    null;
    end Main;
 ```
+
+
+In Ada a task may be allocated on the heap as opposed to the stack. 
+
+The task will then start as soon as it has been
+allocated, and terminates when its work is completed. 
+
+This model is probably the one that’s the most similar to Java:
+
+```Ada
+type Ptr_Task is access My_Task;
+
+procedure Main is
+   T : Ptr_Task;
+  begin
+   T := new My_Task ('G');
+  end Main;
+```
