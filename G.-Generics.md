@@ -11,8 +11,8 @@ Just like C++ templates, Generics allow doing Generic Packages that define algor
 > #### `Generic_Swap.adb`
 > ```Ada
 > Package Body Generic_Swap Is
->    Procedure Swap (Left, Right : IN OUT Item) is
->      Temp: Item;
+>    Procedure Swap (Left, Right : IN OUT Object) is
+>      Temp: Object;
 >      Begin
 >        Temp:= Left; Left:= Right; Right:= Temp;
 >        End Swap;
