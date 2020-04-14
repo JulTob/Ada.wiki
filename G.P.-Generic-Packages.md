@@ -1,0 +1,1 @@
+Upon instantiation, Ada generic data are duplicated;
