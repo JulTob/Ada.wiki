@@ -18,6 +18,17 @@ Just like C++ templates, Generics allow doing Generic Packages that define algor
 >        End Swap;
 >   End Generic_Swap;
 > ```
+> #### `Test_Swap.adb`
+> ```Ada
+> with Generic_Swap;
+> procedure Test_Swap is
+>    type R is record N: Integer; end record;
+>    procedure SwapR is new Swap(R);
+>    A, B: R;
+>    begin
+>    SwapR(A,B);
+>    End Test_Swap;
+> ```
 
 ```Ada
 generic
