@@ -73,3 +73,37 @@ C2.Decrement;
 end;
 
 ```
+
+Protected objects and types can declare a procedure-like operation known as an “entry”. An entry is somewhat similar
+to a procedure but includes a so-called barrier condition that must be true in order for the entry invocation to succeed.
+Calling a protected entry is thus a two step process: first, acquire the lock on the object, and then evaluate the barrier
+condition. If the condition is true then the caller will execute the entry body. If the condition is false, then the caller
+is placed in the queue for the entry, and relinquishes the lock. Barrier conditions (for entries with non-empty queues)
+are reevaluated upon completion of protected procedures and protected entries.
+Here’s an example illustrating protected entries: a protected type that models a binary semaphore / persistent signal.
+
+```Ada
+protected type Binary_Semaphore is
+entry Wait;
+procedure Signal;
+private
+Signaled : Boolean := False;
+end Binary_Semaphore;
+protected body Binary_Semaphore is
+entry Wait when Signaled is
+begin
+Signaled := False;
+end Wait;
+procedure Signal is
+begin
+Signaled := True;
+end Signal;
+end Binary_Semaphore;
+
+
+```
+
+Ada concurrency features provide much further generality than what’s been presented here. For additional information
+please consult one of the works cited in the References section.
+
+
