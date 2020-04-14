@@ -26,7 +26,7 @@ Just like C++ templates, Generics allow doing Generic Packages that define algor
 >    procedure SwapR is new Swap(R);
 >    A, B: R;
 >    begin
->    SwapR(A,B);
+>      SwapR(A,B);
 >    End Test_Swap;
 > ```
 
