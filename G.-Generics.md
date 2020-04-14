@@ -55,4 +55,16 @@ end Example;
 Here `Element_Type` and “`<`” must be provided.
 `<>` indicates the compiler it should fill the required function if one is available.
 
+# Universal Array Sort
+```Ada
+generic type Element is private;
 
+type Index is (<>);
+     with Function "<" (Left, Right : ELement) return Boolean;
+
+type Array_Type is array (Index range <>) of Component;
+
+procedure Sort( A: in out Array_Type);
+
+
+```
