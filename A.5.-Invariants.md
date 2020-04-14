@@ -68,3 +68,7 @@ package body Int_List_Pkg is
 ... -- Other subprograms
 end Int_List_Pkg;
 ```
+The Is_Sorted function checks that the type stays consistent. It will be called at the exit of every primitive above. It is
+permissible if the conditions of the invariant aren’t met during execution of the primitive. In To_Int_List for example,
+if the source array is not in sorted order, the invariant will not be satisfied at the “begin”, but it will be checked at the
+end.
