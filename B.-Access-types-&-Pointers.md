@@ -179,3 +179,9 @@ value needs to be in RAM because later on you would like to get a
 pointer aimed at its value. In effect, this will prevent the variable
 from being assigned to a register in your CPU since its access type
 is what we are after.
+
+##  Allocator              
+An allocator creates a new object
+of an access type, and returns an 
+access value designating the location
+of a created object.
