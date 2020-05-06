@@ -53,3 +53,46 @@ begin
 Root (P).Method_1; --primitive
 end;
 ```
+
+# Example of inheritance
+> `Creatures.ads`
+> ```Ada
+> With Ada.Strings.Unbounded; Use Ada.Strings.Unbounded;
+> package Creatures is
+> type Creature is abstract tagged private;
+> type Dragon is new Creature with private;
+> 
+> procedure Health (AnyCreature : Creature'Class);
+> function  Make  (Roar : String; health : integer)
+>    Return Dragon;
+> private
+>   type Creature is tagged record
+>        Health : Integer;
+>        End Record;
+>   type Dragon is new Creature with record
+>        FireProof: Boolean := True;
+>        Roar: Unbounded_String;
+>        End Record;
+> End Creatures;
+> ```
+> `Creatures.adb`
+> ```Ada
+> with Text_io; Use Text_IO;
+> package body Creatures is
+> function  Make  (Roar : String; health : integer)
+>    Return Dragon is
+>    Fireproof: Boolean := True;
+>    begin
+>       return (
+>          Fireproof,
+>          To_Unbounded_String(Roar),
+>          Health);
+>        end Make;
+> procedure Health (AnyCreature : Creature'Class) is  
+>    Put_Line( "Health: " & Integer'Image(AnyCreature.Health);
+>    If AnyCreature in Dragon'Class then
+>       If Dragon(AnyCreature).FireProof then 
+>          Put_Line(" Fireproof"); End If; End If;
+>    end Health;
+> End Creatures;
+> ```
