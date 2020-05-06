@@ -185,3 +185,15 @@ An allocator creates a new object
 of an access type, and returns an 
 access value designating the location
 of a created object.
+
+```Ada
+with Creatures; Use Creatures;
+procedure Creatures_Test is 
+      Type OrcRef IS Access Orc;
+      Enemy_Orc : OrcRef;
+  begin
+     Enemy_Orc:= new Orc;
+     Enemy_Orc.all := Make(80)
+     Enemy_Orc.Health;
+  end Creatures_Test;
+```
