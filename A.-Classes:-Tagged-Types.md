@@ -217,3 +217,36 @@ begin
 end Tagged_Demo;
 ```
 
+
+`ADS`
+```Ada
+package Asimov is
+  type Robot is tagged private; --declaration of a class
+  type Reference is access all Robot'Class -- A classwide access
+  procedure On(R: in out Robot);
+  procedure Off(R: in out Robot);
+  function Is_On(R: in Robot) return Boolean;
+private Robot is tagged record -- tagged record = class
+  On: Boolean := False;
+  end record;;
+end Asimov;
+```
+`ADB`
+```Ada
+with Ada.Text_IO; use Ada;
+package body Asimov is
+
+  function Is_On (R: Robot) return Boolean is
+    BEGIN RETURN R.IS_ON; end IS_ON;
+
+  procedure ON(R: in out Robot) is 
+    begin
+    R.ON := True;
+    end ON;
+
+  procedure OFF(R: in out Robot) is 
+    begin
+    R.ON := False;
+    end OFF;
+  
+```
