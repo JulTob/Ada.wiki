@@ -5,8 +5,8 @@ An `access` is just like an address. You can say _the house at the address '13 P
 ```Ada
 type Integer_Access is access Integer;
  -- Storage pool access type
- Int: Integer_Access := new Integer;
- Int0: Integer_Access := new Integer'(0);
+ To_Int: Integer_Access := new Integer;
+ To_Int0: Integer_Access := new Integer'(0);
 ...
   Int.all := 3;
   -- Int allocates a 3
