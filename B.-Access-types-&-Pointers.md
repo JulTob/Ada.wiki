@@ -1,3 +1,17 @@
+# Access types are dangerous
+* Multiple memory issues
+* > Leaks / corruptions
+* Introduces potential random failures that are complicated to analyze
+* Increase the complexity of the data structures
+* May decrease the performance of the application
+* > Dereferences are slightly more expensive than direct access
+* > Allocations are a lot more expensive than stacking objects
+* Ada avoids the use of addresses as much as possible
+* > Arrays are not pointers
+* > Parameters are implicitly passed by reference
+* **Only use them when needed**
+
+
 # Access types <sub>Pointers</sub>
 
 An `access` is just like an address. You can say _the house at the address '13 Paper Street'_ instead of having to show the actual house. Just like humans live in houses, data objects _live_ in memory spaces. 
@@ -5,13 +19,29 @@ An `access` is just like an address. You can say _the house at the address '13 P
 ```Ada
 type Integer_Access is access Integer;
  -- Storage pool access type
- To_Int: Integer_Access := new Integer;
- To_Int0: Integer_Access := new Integer'(0);
+ IntA: Integer_Access := new Integer;
+ IntA0: Integer_Access := new Integer'(0);
 ...
-  Int.all := 3;
+  IntA.all := 3;
   -- Int allocates a 3
   Integer_Text_IO.Put(Int.all);       
 
+```
+
+# Pools
+### Any pool
+```Ada
+type T is […]
+type T_Access is access all T;
+V : T_Access := new T;
+```
+### Pool Spcific
+Not all
+
+```Ada
+type T is […]
+type T_Access is access T;
+V : T_Access := new T;
 ```
 
 An access-type is used to dynamically
@@ -22,7 +52,11 @@ create objects during execution.
  of an object which has been created by
  an allocator.
 
-Access objects are used to call other objects by reference. In the same ways the web page URL, or the house address, allows access to the web page or the house. It is like referring to a book’s chapter by its page number.
+Access objects are used to call other objects 
+by reference. In the same ways the web page URL, 
+or the house address, allows access to the web 
+page or the house. It is like referring to a 
+book’s chapter by its page number.
 
 
 
@@ -197,3 +231,66 @@ procedure Creatures_Test is
      Enemy_Orc.Health;
   end Creatures_Test;
 ```
+
+
+# Null Values
+A pointer that does not point to any actual data has a null value
+
+Without an initialization, a pointer is null by default
+
+null can be used in assignments and comparisons
+
+```Ada
+   type Acc is access all Integer;
+
+   V : Acc;
+begin
+   if V = null then
+      --  will go here
+   end if
+
+   V := new Integer'(0);
+   V := null; --  semantically correct, but introduces a leak
+```
+
+# Allocation
+
+Objects are created with the “new” reserved word.
+
+The created object must be constrained with the constraint given during the allocation
+
+The object can be created by copying an existing object – using a qualifier
+```Ada
+V : String_Access := new String (1 .. 10);
+
+V : String_Access := new String'("This is a String");
+```
+
+# Deallocation
+
+```Ada
+with Ada.Unchecked_Deallocation;
+-- dependency on the generic subprogram
+
+procedure P is
+   type An_Access is access all A_Type;
+
+   procedure Free is new Ada.Unchecked_Deallocation (A_Type, An_Access);
+   -- Creation of the deallocation procedure (instance of the generic subprogram) 
+   -- Specify first the type and then the access type.
+
+   V : An_Access := new A_Type;
+begin
+   Free (V); --V is null after the call
+
+end P;
+```
+
+
+# Dereferencing pointers
+* `.all` does the access dereference
+- Lets you access the object pointed to by the pointer
+
+* `.all` is optional for
+- Access on a component of an array
+- Access on a component of a record
