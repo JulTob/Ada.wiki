@@ -42,3 +42,26 @@ begin
  return ( Ada.Numerics.Float_Random.Random(Seed) );
  -- in the range 0.0 .. 1.0
 ```
+# Discrete random
+```Ada
+-- die roll simulation
+
+WITH Text_IO; USE Text_IO;
+with ada.Integer_Text_IO; USE ada.Integer_Text_IO;
+with Ada.Numerics.Discrete_Random;
+
+procedure DieRoll is
+   subtype DieT is Integer range 1 .. 6;
+   package Random_Die is new Ada.Numerics.Discrete_Random (DieT);
+   use Random_Die;
+   G : Generator;
+   Die : DieT;
+begin
+   Reset (G);  -- Start the generator in a unique state in each run
+   -- Roll a die
+   Die := Random(G);
+   put("You rolled a "); put(Die, 1); new_line;
+end DieRoll;
+
+
+```
