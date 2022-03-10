@@ -3,18 +3,18 @@
 Just like C++ templates, Generics allow doing Generic Packages that define algorithms for undefined types.
 > #### `Generic_Swap.ads`
 > ```Ada
-> Generic Type Object is Private;  -- Object can be anything
+> Generic Type Object (<>) is Private;  -- Object can be anything
 > Package Generic_Swap Is
 >    Procedure Swap (Left, Right: in out Object);
 >    End Generic_Swap;
 > ```
-> #### `Generic_Swap.adb`
+> #### `Swap.adb`
 > ```Ada
 > Package Body Generic_Swap Is
 >    Procedure Swap (Left, Right : IN OUT Object) is
->      Temp: Object;
+>      Temp: Object := Left;
 >      Begin
->        Temp:= Left; Left:= Right; Right:= Temp;
+>        Left:= Right; Right:= Temp;
 >        End Swap;
 >   End Generic_Swap;
 > ```
