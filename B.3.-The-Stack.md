@@ -8,3 +8,14 @@ By default, object cannot be referenced – and can be optimized out in register
 V : aliased Integer;
 A : Int_Access := V'Access;
 ```
+
+```Ada
+type Acc is access all Integer;
+G : Acc;
+
+procedure P is
+   V : aliased Integer;
+   begin
+   G := V'Access;
+   end P;
+```
