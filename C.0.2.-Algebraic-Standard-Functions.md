@@ -52,3 +52,12 @@ You multiply a number so many times to itself.
 
 2 ** 3 = 8
 ```
+
+# Floating attributes
+```Ada
+Ceiling(F)
+Floor(F)
+Truncation(F)
+I := Rounding(F);
+Remainder(F1,F2)
+```
