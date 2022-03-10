@@ -8,7 +8,7 @@ Just like C++ templates, Generics allow doing Generic Packages that define algor
 >    Procedure Swap (Left, Right: in out Object);
 >    End Generic_Swap;
 > ```
-> #### `Swap.adb`
+> #### `Generic_Swap.adb`
 > ```Ada
 > Package Body Generic_Swap Is
 >    Procedure Swap (Left, Right : IN OUT Object) is
