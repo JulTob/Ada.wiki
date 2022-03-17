@@ -1,4 +1,4 @@
-# Boolean Comparison Functions
+# Boolean Comparison Function Operators
 Defined for all types, produces booleans.
 
 
@@ -8,21 +8,15 @@ Process
 -- Explanation
 ---- When Compiled
 
-=
-/=
--- Equal to
--- Not equal to
+=  -- Equal to
+/= -- Not equal to
 ---- Exactly what you would expect
 
 
-< 
-<=
->
->=
---  Less than
---  … or equal to
---  Greater than
---  … or equal to
+<   --  Less than
+<=  --  … or equal to
+>   --  Greater than
+>=  --  … or equal to
 ----  If not a number, works on the order of definition.
 ----  false < true >>> true
 
