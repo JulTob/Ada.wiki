@@ -231,6 +231,13 @@ procedure Creatures_Test is
      Enemy_Orc.Health;
   end Creatures_Test;
 ```
+```Ada
+Punt1, Punt2 : access Integer;
+
+--  Allocators
+Punt1 := new Integer;      --  subtype_indication
+Punt2 := new Integer'(10); --  qualified_expression
+```
 
 
 # Null Values
