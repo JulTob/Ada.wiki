@@ -58,3 +58,19 @@ without a value. What this does is that it simply goes back to the
 caller. You do not need an explicit call of this nature at the end of the
 procedure, but if you have several if statements and want to return
 after a specific condition is met, then this is how you would do it
+
+# Procedure calling
+
+La llamada a un procedimiento especifica la relación entre los parámetros reales y los formales y ejecuta el procedimiento. Los parámetros se asocian normalmente por posición, aunque, opcionalmente, también se pueden asociar por nombre. Si el procedimiento tiene parámetros formales por omisión, no es necesario asociarles un parámetro real.
+```Ada
+procedure Ejemplo (A, B: in Integer; C: out Float; D : in out Character);
+...
+X, Y : Integer;
+C    : Character;
+R    : Float;
+...
+Ejemplo (X, Y, R, C);
+Ejemplo (X, 12 * 3, R, C);
+Ejemplo (A => X, B => Y, R, C);
+
+```
