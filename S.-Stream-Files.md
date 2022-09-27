@@ -120,3 +120,57 @@ if Mode (Fichero1) = Out_File then
    Reset (Fichero1, In_File);
 end if;
 ```
+
+# Name 
+
+Devuelve el Nombre del fichero que está abierto y asociado con la variable de manejo de ficheros indicada por File.
+
+```Ada
+function Name (File : in File_Type) return String;
+```
+Name lanza la excepción Status_Error si el fichero no está abierto y la excepción Use_Error si es un fichero temporal sin nombre.
+```Ada
+-- Se supone la existencia de una clausula de contexto with/use
+--  con la librería adecuada, de entre las listadas arriba
+Fichero1 : File_Type;
+...
+Open (Fichero1, Out_File, Name => S1); 
+...
+Put_Line (Name (Fichero1) = Out_File);
+
+```
+
+# Is_Open
+Devuelve True si el fichero representado por File está abierto y False en caso contrario.
+```Ada
+function Is_Open (File : in File_Type) return Boolean;
+```
+```Ada
+-- Se supone la existencia de una clausula de contexto with/use
+--  con la librería adecuada, de entre las listadas arriba
+Fichero1 : File_Type;
+...
+Open (Fichero1, Out_File, Name => S1); 
+...
+if Is_Open (Fichero1) then
+   Close (Fichero1);
+end if;
+```
+
+# End_Of_File
+Devuelve True si se ha alcanzado el final del fichero representado por File y False en caso contrario.
+```Ada
+function End_Of_File (File : in File_Type) return Boolean;
+```
+```Ada
+-- with/use...
+Fichero : File_Type;
+S1      : String := "Mi_Fichero.dat";
+...
+Open (Fichero, In_File, Name => S1); 
+...
+while Not End_Of_File (Fichero) loop
+   ...
+end loop;
+
+```
