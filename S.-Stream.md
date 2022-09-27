@@ -35,3 +35,25 @@ Fichero1, Fichero2 : File_Type;
 Create (Fichero1, Name => S1); 
 Create (Fichero2, Name => "c:\temp\unfichero.dat");
 ```
+# Open
+Asocia el fichero físico con el nombre indicado por Name (que debe existir) con la variable de manejo de ficheros indicada por File, dejándolo abierto en el modo indicado por Mode.
+```Ada
+procedure Open (File : in out File_Type;
+                Mode : in File_Mode;
+                Name : in String;
+                Form : in String := "");
+```
+El modo de apertura puede ser:
+para los ficheros de texto, los secuenciales y las streams: In_File, Out_File o Append_File.
+Para los ficheros de acceso directo: In_File, Inout_File o Out_File.
+El parámetro Form generalmente no se usa; es un parámetro que depende del sistema y puede servir para cosas como proteger el fichero con una contraseña.
+Open puede lanzar las excepciones: Status_Error, si el fichero ya está abierto. Name_Error, si el valor de Name no es válido para identificar un fichero, o no existe un fichero físico con ese nombre, Use_Error, si el entorno no permite la apertura del fichero con ese nombre (siéndo un nombre válido) y valor de Form.
+
+```Ada
+--  Se supone la existencia de una [cláusula de contexto](http://www.gedlc.ulpgc.es/docencia/NGA/Ada2005/ada/general/context_clause.html) ([with](http://www.gedlc.ulpgc.es/docencia/NGA/Ada2005/ada/reserved/with.html)/[use](http://www.gedlc.ulpgc.es/docencia/NGA/Ada2005/ada/reserved/use.html))
+--  con la librería adecuada, de entre las listadas arriba
+Fichero1, Fichero2 : File_Type;
+...
+Open (Fichero1, Out_File, Name => S1); 
+Open (Fichero2, In_File, "c:\temp\otrofichero.dat");
+```
