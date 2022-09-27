@@ -1,4 +1,4 @@
-# Streams
+# Streams 
 
 ```Ada
 Ada.Text_IO, Ada.Sequential_IO, Ada.Direct_IO, Ada.Streams.Stream_IO
@@ -56,4 +56,67 @@ Fichero1, Fichero2 : File_Type;
 ...
 Open (Fichero1, Out_File, Name => S1); 
 Open (Fichero2, In_File, "c:\temp\otrofichero.dat");
+```
+# Close
+Cierra el fichero asociado con la variable de manejo de ficheros indicada por File.
+```Ada
+procedure Close (File : in out File_Type);
+```
+Close lanza la excepción Status_Error si el fichero no está abierto.
+```Ada
+--  Se supone la existencia de una cláusula de contexto with/use
+--  con la librería adecuada, de entre las listadas arriba
+Fichero1 : File_Type;
+...
+Open (Fichero1, Out_File, Name => S1); 
+...
+Close (Fichero1);
+```
+
+# Reset
+Reabre el fichero asociado con la variable de manejo de ficheros indicada por File en el modo indicado por Mode (el mismo en que estaba abierto si Mode se omite).
+```Ada
+procedure Reset (File : in out File_Type[; Mode : in File_Mode);
+```
+Reset lanza la excepción Status_Error, si el fichero no está abierto y la excepción Use_Error si el sistema no permite realizar la operación de reapertura en el modo especificado.
+```Ada
+--  Se supone la existencia de una cláusula de contexto with / use 
+--  con la librería decuada, de entre las listadas arriba
+Fichero1 : File_Type;
+...
+Open (Fichero1, Out_File, Name => S1); 
+...
+Reset (Fichero1);
+```
+# Delete
+Elimina el fichero físico asociado con la variable de manejo de ficheros indicada por File.
+```Ada
+procedure Delete (File : in out File_Type);
+```
+Delete puede lanzar las excepciones: Status_Error, si el fichero no está abierto o  Use_Error, si el sistema no permite eliminar el fichero.
+```Ada
+--  Se supone la existencia de una cláusula de contexto with/use 
+--  con la librería adecuada, de entre las listadas arriba
+Fichero1, Fichero2 : File_Type;
+...
+Create (Fichero1, Name => S1); 
+Create (Fichero2, Name => "c:\temp\unfichero.dat");
+```
+
+# Mode
+Devuelve el modo en el que está abierto el fichero asociado con la variable de manejo de ficheros indicada por File.
+```Ada
+function Mode (File : in File_Type) return File_Mode;
+```
+Mode lanza la excepción Status_Error si el fichero no está abierto .
+```Ada
+-- Se supone la existencia de una clausula de contexto (with/use)
+--  con la librería adecuada, de entre las listadas arriba
+Fichero1 : File_Type;
+...
+Open (Fichero1, Out_File, Name => S1); 
+...
+if Mode (Fichero1) = Out_File then
+   Reset (Fichero1, In_File);
+end if;
 ```
