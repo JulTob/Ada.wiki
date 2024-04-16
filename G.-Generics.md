@@ -60,7 +60,74 @@ procedure Main_Program is
 ```
 
 
+# Homononyms: Generic Overloading
+
+This is one of those things you absolutely have to love Ada for. 
+
+Thanks to its strong types, Ada can overload functions and procedures. This is, when calling a function such as 'Add(x,y)' it can work for both Integers and floats if defined for each. You probably already know that. But did you know you can absolutely overload functions created through a generic? Well, now you know. And now think about it. Let's say you have been working on a procedure that controls a set of machines. One is a new model with high precision, the other is an old one that remains useful, but is less fine-tuned. You don't have to make a procedure for each. You can use the same libraries for both! 'Well, duh. That's what I'm programming this for.'. Well, not just that, you can control both objects within the same mainframe program! And you can use the same functions for as many types as you need, making scalability easy and reliable. You can add levels of control that would be a nightmare in python (C++ too, but everything real-life oriented is a nightmare in C++).
+
+Let us see it work with an example: a swap procedure.
+
+## Universal Swap
+> `Universal_Swap.ads`
+```Ada
+-- Generic specification for a Swap procedure
+generic
+   type Item_Type is private;
+   procedure Swap(X : in out Item_Type; Y : in out Item_Type);
+```
+The generic Swap is defined with a placeholder `Item_Type` that is private. The keyword `private` means that no assumptions are made about the type, except that it supports assignment, which is necessary for swapping.
+
+> `Universal_Swap.adb`
+```Ada
+-- Implementation of the generic Swap procedure
+procedure Swap(X : in out Item_Type; Y : in out Item_Type) is
+   Temp : Item_Type;
+   begin
+      Temp := X;
+      X := Y;
+      Y := Temp;
+   end Swap;
+
+```
+
+> `Using_Swap.adb`
+```Ada
+with Ada.Text_IO; use Ada.Text_IO;
+with Universal_Swap;  
+
+procedure Main is
+   -- Instantiate Swap for Integer
+   procedure Swap is new Swap(Item_Type => Integer);
+   -- Instantiate Swap for String
+   procedure Swap is new Swap(Item_Type => String);
+
+   A : Integer := 10;
+   B : Integer := 20;
+
+   S1 : String := "Hello";
+   S2 : String := "World";
+begin
+   Ada.Text_IO.Put_Line("A: " & Integer'Image(A) & " B: " & Integer'Image(B));
+   Ada.Text_IO.Put_Line("S1: " & S1 & " S2: " & S2);
+
+   Swap(A, B);
+   Swap(S1, S2);
+
+   Ada.Text_IO.Put_Line("Swapped Integers: A = " & Integer'Image(A) & ", B = " & Integer'Image(B));
+   Ada.Text_IO.Put_Line("Swapped Strings: S1 = " & S1 & ", S2 = " & S2);
+   end Main;
+
+```
+
+This example demonstrates how Ada's support for overloading combined with generics enhances code readability and reuse. You can maintain a consistent interface (like the Swap procedure) across different data types, improving the maintainability of your code and reducing the likelihood of errors. Ada's strong type checking at compile time ensures that the correct procedure version is called based on the argument types, thereby leveraging the language's safety features.
+
+
+
+***
+
 # Examples of use
+
 > #### `Generic_Swap.ads`
 > ```Ada
 > Generic Type Object (<>) is Private;  -- Object can be anything
