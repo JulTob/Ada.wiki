@@ -5,7 +5,7 @@
 
 # 💃🏻 Introduction
 
-👩🏻‍🚀 Originally designed for the U.S. Department of Defense, Ada was originally designed with three overriding concerns: 
+👩🏻‍🚀 Originally designed for the U.S. Department of Defense, Ada was designed with three overriding concerns: 
 + **Program reliability** and **maintenance**, such as in _The Military_.
 + Programming as a **human** activity, 
   such as in _Engineering multi-team cross-field projects_.
