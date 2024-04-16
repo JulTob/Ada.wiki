@@ -1,6 +1,66 @@
 # Generics
 
-Just like C++ templates, Generics allow doing Generic Packages that define algorithms for undefined types.
+Just like C++ templates, Generics allow doing Generic Packages that define algorithms for undefined types. This is, for types yet to be defined in run-time.
+
+In Ada, `generic` is like saying "Here's a recipe for ice cream." This recipe is not for a specific flavor yet, because we haven’t specified some key ingredients. It's a template from which many specific flavors (or procedures) can be made.
+
+Let us examine one simple yet powerful case:
+
+> `Generic_Display.ads`
+```Ada
+generic
+   -- Define a generic floating-point type with customizable precision.
+   type Measurement_Type is delta <>;
+
+-- Procedure to display the name and value of a measurement.
+procedure Display_Measurement (Measurement_Name : in String;
+                               Measurement_Value : in Measurement_Type);
+```
+Think of this code as a template for creating a tool that shows us information about different kinds of measurements. First, we decide what kind of measurement we're dealing with —whether it’s a temperature, a length, or a weight— and how precise the measurement needs to be. Then, we use our tool (Display_Measurement) to show these measurements clearly. For example, we might use it to display 'Room Temperature: 72.50 degrees' on a screen."
+
+To use this generic recipe, you'd specify what kind of floating-point number you’re dealing with (how precise it should be) and then you'd "call" the procedure to display information about specific numbers.
+
+> `Generic_Display.adb`
+```Ada
+procedure Display_Measurement (Measurement_Name : in String;
+                               Measurement_Value : in Measurement_Type) is
+begin
+   Ada.Text_IO.Put_Line (Measurement_Name & ": " & Measurement_Type'Image(Measurement_Value));
+   end Display_Measurement;
+```
+
+Now, let’s create an Ada program that uses this generic procedure. We will instantiate the generic procedure for specific types. Say, a precision for temperature measurements and one for humidity. Due to real-life factors, say, we have a sensitivity in our instruments of $0.01$ degrees and $0.5$ percentiles of relative humidity. 
+
+> `Main_Program.adb`
+```Ada
+with Ada.Text_IO; use Ada.Text_IO;
+with Generic_Display;
+
+procedure Main_Program is
+   -- Define a type for temperature measurements with a precision of two decimals.
+   type Temperature is delta 0.01 range -50.0 .. 50.0;
+
+   -- Define a type for humidity measurements with a precision of 0.5.
+   type Humidity is delta 0.5 range 0.0 .. 100.0;
+
+   -- Instantiate the generic procedure for temperature.
+   procedure Display_Temperature is new Generic_Display (Measurement_Type => Temperature);
+
+   -- Instantiate the generic procedure for humidity.
+   procedure Display_Humidity is new Generic_Display (Measurement_Type => Humidity);
+
+   -- Example measurements
+   Current_Temperature : Temperature := 23.45;
+   Current_Humidity : Humidity := 52.5;
+   begin
+      -- Displaying the temperature and humidity using the instantiated procedures.
+      Display_Temperature ("Room Temperature", Current_Temperature);
+      Display_Humidity ("Room Humidity", Current_Humidity);
+   end Main_Program;
+```
+
+
+# Examples of use
 > #### `Generic_Swap.ads`
 > ```Ada
 > Generic Type Object (<>) is Private;  -- Object can be anything
@@ -82,4 +142,17 @@ type Array_Type is array (Index range <>) of Component;
 procedure Sort( A: in out Array_Type);
 
 
+```
+
+
+----
+> `Measurement_by_digits.ads`
+```Ada
+generic
+   -- Define a generic floating-point type with customizable precision.
+   type Measurement_Type is digits <>;
+
+-- Procedure to display the name and value of a measurement.
+procedure Display_Measurement (Measurement_Name : in String;
+                               Measurement_Value : in Measurement_Type);
 ```
