@@ -4,6 +4,37 @@ Just like C++ templates, Generics allow doing Generic Packages that define algor
 
 In Ada, `generic` is like saying "Here's a recipe for ice cream." This recipe is not for a specific flavor yet, because we haven’t specified some key ingredients. It's a template from which many specific flavors (or procedures) can be made.
 
+In Ada, when defining a `generic` package, procedure, or function, the syntax requires that the generic keyword is followed directly by the definitions of the generic formal parameters, without any specific line-ending or delimiter after the word "generic." The definitions for the types and operations that form the generic formal parameters continue until the start of the actual package, procedure, or function definition. Here's how it's structured:
+
+> `package.ads`
+```Ada
+generic 
+      type Item_Type is private;
+      with function "<" (Left, Right : Item_Type) return Boolean is <>;
+   package Some_Generic_Package is
+      -- Package specification here
+      end Some_Generic_Package;
+```
+> `procedure.ads`
+```Ada
+generic
+      type Element_Type is private;
+      with function "=/" (Left, Right : Element_Type) return Boolean is <>;
+   procedure Sort_Array(Arr : in out Array_Type);
+```
+> - Generic Formal Parameters
+>   - Element_Type needs to support a specific operation (=), specified using the box notation.
+> - Procedure Definition
+>   - The `Sort_Array` procedure, which uses these parameters, starts right after the generic formal parameters are defined.
+
+This grouping clarifies that the generic formal parameters are prerequisites for the functionality of the subsequent unit, ensuring that all necessary types and operations are defined before the unit is used.
+
+
+
+
+***
+
+
 Let us examine one simple yet powerful case:
 
 > `Generic_Display.ads`
