@@ -1,0 +1,1 @@
+![Ada](https://www.adacore.com/uploads/page_content/_2400xAUTO_crop_center-center_none/lovelace-bg-panel.png)
