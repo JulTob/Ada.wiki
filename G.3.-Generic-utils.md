@@ -14,7 +14,7 @@ generic
 ```Ada
 generic
       type Element_Type is private;
-      with function "=/" (Left, Right : Element_Type) return Boolean is <>;
+      with function "/=" (Left, Right : Element_Type) return Boolean is <>;
    procedure Sort_Array(Arr : in out Array_Type);
 ```
 > - Generic Formal Parameters
