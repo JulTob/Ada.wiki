@@ -56,10 +56,9 @@ __establish the vocabulary available__ inside its implementation.
 Inside the body, we may only use the words the formal part gave us. Nothing more.
 
 
-If the formal part says `type Item is private;`, then inside the body
-an `Item` can be copied (`:=`) and compared (`=`), and that is all. Inside our program it cannot be added, printed or multiplied, because the recipe did not ask for those ingredients.
+If the formal part says `type Item is private;`, the body knows very little about an `Item`. It can copy it (`:=`), compare it for equality (`=`, `/=`), and, from _Ada 2022_, turn it into text with `'Image`. Any other operation on an `Item`, such as `"<"` or `"+"`, must be asked for in the formal part.
 
-If the algorithm needs one more action, such as `<`, the formal part must ask for it.
+This limits what the body can do with an `Item`, not how much the generic can do. A generic can declare its own helper functions, use other libraries, and work freely with types it already knows, such as `Integer` or `String`. The only rule is this: every operation on an `Item` is either given by the formal part, or built from what the formal part gave.
 
 
 This works like a __contract__ in two directions:
@@ -254,3 +253,73 @@ Every type an instance uses is named in the source text, in an __is new__.
 A generic is a tool for writing an algorithm __once__. For many types. 
 
 ---
+
+# An example
+
+The formal part gives only "<". The package builds four functions from it:
+
+````ada
+generic
+    type Item is private;
+
+    with function "<" (
+            Left  : in Item;
+            Right : in Item
+            )
+        return Boolean is <>;
+
+package Order is
+
+    function "<=" (Left, Right : in Item) return Boolean;
+    function Maximum (Left, Right : in Item) return Item;
+    function Minimum (Left, Right : in Item) return Item;
+    function Is_Between (X, Low, High : in Item) return Boolean;
+    --# Four new functions, all built from "<", "=" and ":=".
+
+    end Order;
+````
+````ada
+package body Order is
+
+    function "<=" (Left, Right : in Item) return Boolean is
+        begin
+        return Left < Right or else Left = Right;
+        --# A new word, made from two words we were given.
+        end "<=";
+
+    function Maximum (Left, Right : in Item) return Item is
+        begin
+        if Left < Right then
+            return Right;
+        else
+            return Left;
+            end if;
+        end Maximum;
+
+    function Minimum (Left, Right : in Item) return Item is
+        begin
+        if Right < Left then
+            return Right;
+        else
+            return Left;
+            end if;
+        --# Note: we write "Right < Left", not "Left > Right".
+        --# ">" was never given to us.
+        end Minimum;
+
+    function Is_Between (X, Low, High : in Item) return Boolean is
+        begin
+        return Low <= X and then X <= High;
+        --# Uses our own "<=", built a few lines above.
+        end Is_Between;
+
+    end Order;
+````
+
+Notice the trap in Minimum. Even ">" is not available, although it feels obvious. The contract gave you "<" and nothing else, so Left > Right would be rejected. You either rewrite it as Right < Left, or you build your own ">" the same way "<=" was built.
+
+What the compiler would reject | why 
+-------------------------------|----
+    return Left + Right;       | no "+" in the vocabulary
+    return Left > Right;       | no ">" either, unless we build it
+    Put_Line (Item'Image (X)); | rejected in Ada 2012, legal in Ada 2022
