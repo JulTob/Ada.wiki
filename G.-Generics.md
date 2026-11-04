@@ -1,16 +1,21 @@
 # Generics
+We write a ___generic unit___ when a package or algorithm has the same structure
+for several choices, of types or operations. 
 
+Instead of writing the same algorithm once for `Integer`, once for `Float` and once for our own `Numeric` type, we can write it __once__. Then we tell the compiler how to connect the dots. 
 
-We write a __generic unit__ when a package or an algorithm has the same structure
-for several choices of types or operations. Instead of writing the same code once
-for `Integer`, once for `Float` and once for our own `Day` type, we write it __once__,
-with some pieces left open, and fill those pieces later.
+Its _formal parameters_ describe what _algebra_ it needs: types, objects, subprograms or packages. An instantiation supplies the actual parameters and declares a particular package, procedure or function.
 
+For a generic algorithm, the formal type and operations establish the vocabulary available inside its implementation. The compiler checks the generic and the actual-parameter requirements under the language's generic contract rules.
+
+> We distinguish this parameterisation from run-time elaboration. Elaborating an instantiation can evaluate actual parameters and elaborate the instance. Generics are not simply a mechanism for defining previously unknown types at run time.
 
 In Ada, a generic is like saying _"Here's a recipe for ice cream."_
-The recipe does not name a flavour yet. It only says what it __needs__:
-"some fruit, and a way to sweeten it". From that one recipe we can cook
-many specific flavours. Each flavour is a real dish we can eat.
+The recipe does not name a flavour yet. 
+It only says what it __needs__:
+"some fruit, and a way to sweeten it". 
+From that one recipe we can prepare many specific flavours. 
+Each flavour is a real dish we can eat.
 The recipe itself is not.
 
 
